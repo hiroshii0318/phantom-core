@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phantom-core"
+version = "0.2.0"
+description = "A minimal task scheduler for long-running background processes"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "hiroshii0318" }]
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX",
+]
+
+[project.scripts]
+phantom-core = "phantom_core.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["phantom_core*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
