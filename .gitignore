@@ -10,3 +10,7 @@ dist/
 .coverage
 htmlcov/
 .DS_Store
+
+# Editors
+.idea/
+.vscode/
