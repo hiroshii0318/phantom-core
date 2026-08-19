@@ -3,4 +3,4 @@
 from phantom_core.core import Scheduler
 
 __all__ = ["Scheduler"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"
