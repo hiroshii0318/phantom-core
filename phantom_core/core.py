@@ -1,8 +1,8 @@
 import signal
 import threading
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Callable
 
 from phantom_core.logging_setup import configure_logging
 
@@ -10,6 +10,8 @@ from phantom_core.logging_setup import configure_logging
 def parse_interval(value: str) -> int:
     value = value.strip().lower()
     multipliers = {"s": 1, "m": 60, "h": 3600}
+    if not value:
+        raise ValueError("interval must not be empty")
     unit = value[-1]
     if unit not in multipliers:
         raise ValueError(f"unsupported interval unit: {unit!r}")
@@ -60,7 +62,7 @@ class Scheduler:
                         t.last_run = now
                         try:
                             t.fn()
-                        except Exception:
+                        except Exception:  # noqa: BLE001 - task isolation by design
                             self._log.exception("task failed", extra={"task": t.fn.__name__})
                 self._stop_event.wait(timeout=0.5)
         finally:
